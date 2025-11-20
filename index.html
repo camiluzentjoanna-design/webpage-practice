@@ -9,32 +9,59 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
 
     <style>
+        /* A responsive base font size that adapts between 14px and 18px */
+        :root {
+            --base-font: clamp(14px, 2vw, 18px);
+        }
+        html { font-size: var(--base-font); }
+
         body {
             background-color: white;
             color: #28282B;
             font-family: 'Poppins', sans-serif;
-            text-align: center;
             margin: 0;
             padding: 0;
+            /* center content vertically and horizontally on any screen */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: clamp(0.75rem, 4vw, 2rem);
+            box-sizing: border-box;
         }
 
+        /* Responsive heading and paragraph using clamp() and viewport units */
         h1 {
             font-weight: 700;
-            font-size: 75px;
-            margin-top: 150px;
+            /* scales between ~2.5rem (40px) and 5.0rem (80px) depending on viewport */
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin: 0 0 clamp(0.75rem, 4vw, 2rem) 0;
+            line-height: 1.05;
         }
 
         p {
             font-weight: 400;
-            font-size: 20px;
-            margin-top: 20px;
+            /* scales between ~1rem (16px) and 1.25rem (20px) */
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            margin: 0;
+            line-height: 1.4;
+            max-width: 40ch; /* keep the paragraph readable on large screens */
+        }
+
+        /* Optional: small tweaks for very small devices */
+        @media (max-width: 380px) {
+            h1 { font-size: clamp(2.2rem, 10vw, 3.5rem); }
+            p { font-size: clamp(0.95rem, 3.5vw, 1.1rem); }
         }
     </style>
 </head>
 <body>
 
-    <h1>HELLO</h1>
-    <p>I'm a new web page</p>
+    <main>
+        <h1>HELLO</h1>
+        <p>I'm a new web page</p>
+    </main>
 
 </body>
 </html>
